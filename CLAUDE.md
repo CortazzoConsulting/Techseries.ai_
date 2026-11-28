@@ -4,9 +4,16 @@
 Single-file HTML SPA for TechSeries.ai — Atlanta's AI business event series.
 Live at: https://techseries.ai
 GitHub: cortazzoconsulting/Techseries.ai_ (branch: main)
-Hosting: **GitHub Pages** (auto-deploys on git push; Cloudflare is only DNS/CDN
-in front). There are no Cloudflare Pages Functions, no `_redirects`, and no edge
+Hosting: **Cloudflare Pages** (project `techseries-ai`), deployed **manually with
+wrangler**. There are no Cloudflare Pages Functions, no `_redirects`, and no edge
 rewrites — clean URLs need a real directory with an index.html.
+
+> **`git push` does NOT publish the site.** It used to, via GitHub Pages. On
+> Nov 28, 2026 the `CortazzoConsulting` GitHub account was flagged: the profile
+> and every repo return 404 to logged-out visitors and Pages was unpublished,
+> while authenticated SSH pushes still work. The site was migrated to Cloudflare
+> Pages the same day. Pushing keeps the repo in sync and nothing more — **you
+> must run the wrangler deploy below or the change is not live.**
 
 ## Files
 - `index.html` — the entire website (~9.4MB single-file SPA, base64 images embedded).
@@ -28,22 +35,47 @@ rewrites — clean URLs need a real directory with an index.html.
 - `2027/index.html` — static entry point for the 2027 season, handing off via /?p=2027
 - `assets/2027/` — six 960x540 season covers · `assets/aiday/speakers/` — 25 headshots
   (400x400) · `assets/partners/` — 8 community-partner logos (PNG)
-- `media/` — photo galleries, event video, sponsor logos (`media/logos/`) and
-  `media/atlanta-ai-day-sponsorship.pdf` (the downloadable sponsor deck)
+- `media/` — photo galleries, event video, sponsor logos (`media/logos/`) and the
+  two downloadable sponsor decks:
+  `media/atlanta-ai-day-sponsorship.pdf` (Dec 10 AI Day, v3, 16pp — linked from
+  3 places) and `media/techseries-2027-sponsorship.pdf` (2027 season, v3, 14pp —
+  linked from the `#sponsors-2027` CTA row). Neither carries a QR code.
+  **The 2027 deck states seat counts (150 / 200 / 950) that were deliberately
+  removed from the page copy on Nov 28, 2026** — see the 2027 publication rules.
+- `404.html` — branded `noindex` 404. Cloudflare Pages otherwise serves
+  `index.html` for unknown paths with a 200, which Google reads as a soft 404
+  and is why the site deindexed. Do not remove it.
+- `sitemap.xml` — the 3 genuinely distinct URLs (`/`, `/atlanta-ai-day/`,
+  `/2027/`). The `?p=` SPA routes are duplicates of `/` and are deliberately
+  excluded. · `robots.txt` — allow-all plus the sitemap line. · `.nojekyll`
+- `<32-hex>.txt` at the repo root — IndexNow key, lets the site push URL updates
+  to Bing/Yandex/Seznam/Naver. Google does not participate; its indexing goes
+  through Search Console (the property is `sc-domain:techseries.ai`, verified by
+  DNS TXT on the apex).
 
 ## Deployment
+Two steps, and the second is the one that matters:
+
 ```bash
-git add index.html
-git commit -m "description of change"
-git push origin main
-# Cloudflare auto-deploys in ~60 seconds
+git add index.html && git commit -m "description of change" && git push origin main
 ```
 
+```bash
+export CLOUDFLARE_ACCOUNT_ID=93ffcc7b073cf08b0c105fd75036f2dc
+npx --no-install wrangler pages deploy <deploy-dir> --project-name=techseries-ai --branch=main --commit-dirty=true
+```
+
+`<deploy-dir>` is a clean copy of the site root (`git archive main | tar -x -C
+<dir>` is the reliable way to build one). Live in ~40s. Auth is a wrangler OAuth
+token for ethan@techseries.ai — re-auth with `npx wrangler login` if it lapses.
+
 Pages and the Worker are two separate deploys from this one repo:
-- **GitHub Pages** serves the site; `index.html` goes live ~40s after a push.
+- **Cloudflare Pages** serves the site, from the wrangler command above only.
 - **Worker** (`restless-forest-42da`, the email endpoint) deploys via Workers
   Builds, configured by `wrangler.toml`. Once Workers Builds is connected to
-  this repo, pushing `worker.js` deploys it too.
+  this repo, pushing `worker.js` deploys it too. **That connection runs through
+  the flagged GitHub account**, so verify the Worker actually redeployed rather
+  than assuming a push did it.
 
 If Workers Builds is ever disconnected, the Worker must be deployed by hand
 (dashboard -> Edit code -> paste -> Deploy) and will otherwise silently keep
