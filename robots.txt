@@ -1,0 +1,5 @@
+# techseries.ai
+User-agent: *
+Allow: /
+
+Sitemap: https://techseries.ai/sitemap.xml
