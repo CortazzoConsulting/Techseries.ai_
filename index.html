@@ -985,6 +985,9 @@ nav{animation:navSlideIn .45s ease both;}
 .y27-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .y27-strip img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--bo)}
 @media(min-width:901px) and (max-width:1500px){.nlinks{gap:1.15rem}.nlinks a{font-size:.72rem;letter-spacing:.06em}}
+/* 14 nav items no longer fit below ~1220px: the desktop row overflowed and clipped
+   "Register →". Hand those widths the hamburger, which carries the full 15-item menu. */
+@media(min-width:901px) and (max-width:1219px){.nhide{display:none!important}.ham{display:flex!important}.nlinks .ncta{display:none!important}}
 @media(max-width:1100px){.y27-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.y27-agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.y27-pass,.y27-sp,.y27-home{grid-template-columns:1fr}.y27-pass-l{border-right:0;border-bottom:1px solid rgba(201,162,39,.22)}.y27-pass-l,.y27-pass-r{padding:1.8rem 1.4rem}.y27-home{padding:1.5rem 1.25rem}}
 @media(max-width:640px){.y27-grid,.y27-agrid{grid-template-columns:1fr}.y27-value{grid-template-columns:1fr 1fr 1fr;gap:6px}.y27-value b{font-size:1.3rem}.y27-sec{display:block;margin:1rem 0 0;width:max-content}.y27-pass .y27-cta,.y27-ctas .y27-cta,.y27-ctas .y27-ghost{display:flex;justify-content:center;text-align:center;width:100%}}
@@ -1370,7 +1373,7 @@ nav{animation:navSlideIn .45s ease both;}
     <div class="lbl" style="color:var(--gold);">The 2027 Season</div>
     <h2 class="H2">Six Curated<br>Industry Rooms</h2>
     <p class="desc y27-intro">Five bi-monthly Thursday evenings, each built around one industry, then Atlanta AI Day 2027 to close the year. Every room is at Life Time Work Sandy Springs, paid and approval-gated, so the people next to you are the executives and operators actually putting AI to work.</p>
-    <div class="y27-chips"><span class="y27-chip"><b>6</b> events</span><span class="y27-chip"><b>950</b> executive seats</span><span class="y27-chip">Evenings <b>$49 to $149</b></span><span class="y27-chip">AI Day <b>$149 to $499</b></span><span class="y27-chip">Approval required</span></div>
+    <div class="y27-chips"><span class="y27-chip"><b>6</b> events</span><span class="y27-chip">Evenings <b>$49 to $149</b></span><span class="y27-chip">AI Day <b>$149 to $499</b></span><span class="y27-chip">Approval required</span></div>
     <div class="y27-grid">
       <article class="y27-card" style="--acc:#00c472">
         <a class="y27-cover" href="https://app.getnetworked.com/event/tech-series-2027-ai-in-finance-feb-18?r=aaahoi" target="_blank" rel="noopener"><img src="assets/2027/01-feb-finance.jpg" width="960" height="540" loading="lazy" decoding="async" alt="AI in Finance, Wealth & Capital Markets, Thu Feb 18, 2027, Life Time Work Sandy Springs"><span class="y27-no">01 · Finance</span></a>
@@ -1378,7 +1381,7 @@ nav{animation:navSlideIn .45s ease both;}
           <div class="y27-date">Thu Feb 18, 2027 · 5:30 to 9:00 PM</div>
           <div class="y27-title">AI in Finance, Wealth & Capital Markets</div>
           <div class="y27-desc">Agentic underwriting, advisory workflows and risk governance across Atlanta finance and FinTech.</div>
-          <div class="y27-meta"><span>$49 to $149 · Approval Required</span><span>150 seats</span><span>Speakers TBA</span></div>
+          <div class="y27-meta"><span>$49 to $149 · Approval Required</span><span>Speakers TBA</span></div>
           <a class="y27-btn" href="https://app.getnetworked.com/event/tech-series-2027-ai-in-finance-feb-18?r=aaahoi" target="_blank" rel="noopener">Request Invite / Register →</a>
         </div>
       </article>
@@ -1388,7 +1391,7 @@ nav{animation:navSlideIn .45s ease both;}
           <div class="y27-date">Thu Apr 15, 2027 · 5:30 to 9:00 PM</div>
           <div class="y27-title">AI in Healthcare & Medical Practice Growth</div>
           <div class="y27-desc">Clinical efficiency, patient intake and compliant AI across modern care.</div>
-          <div class="y27-meta"><span>$49 to $149 · Approval Required</span><span>150 seats</span><span>Speakers TBA</span></div>
+          <div class="y27-meta"><span>$49 to $149 · Approval Required</span><span>Speakers TBA</span></div>
           <a class="y27-btn" href="https://app.getnetworked.com/event/tech-series-2027-ai-in-healthcare-apr-15?r=aaahoi" target="_blank" rel="noopener">Request Invite / Register →</a>
         </div>
       </article>
@@ -1398,7 +1401,7 @@ nav{animation:navSlideIn .45s ease both;}
           <div class="y27-date">Thu Jun 10, 2027 · 5:30 to 9:00 PM</div>
           <div class="y27-title">AI in Real Estate & Commercial Development</div>
           <div class="y27-desc">From leads to closings: AI deal flow, underwriting and brokerage execution.</div>
-          <div class="y27-meta"><span>$49 to $149 · Approval Required</span><span>150 seats</span><span>Speakers TBA</span></div>
+          <div class="y27-meta"><span>$49 to $149 · Approval Required</span><span>Speakers TBA</span></div>
           <a class="y27-btn" href="https://app.getnetworked.com/event/tech-series-2027-ai-in-real-estate-jun-10?r=aaahoi" target="_blank" rel="noopener">Request Invite / Register →</a>
         </div>
       </article>
@@ -1408,7 +1411,7 @@ nav{animation:navSlideIn .45s ease both;}
           <div class="y27-date">Thu Aug 19, 2027 · 5:30 to 9:00 PM</div>
           <div class="y27-title">AI in Legal, Risk & Professional Services</div>
           <div class="y27-desc">High-stakes automation: case velocity, contract intelligence and firm economics.</div>
-          <div class="y27-meta"><span>$49 to $149 · Approval Required</span><span>150 seats</span><span>Speakers TBA</span></div>
+          <div class="y27-meta"><span>$49 to $149 · Approval Required</span><span>Speakers TBA</span></div>
           <a class="y27-btn" href="https://app.getnetworked.com/event/tech-series-2027-ai-in-legal-aug-19?r=aaahoi" target="_blank" rel="noopener">Request Invite / Register →</a>
         </div>
       </article>
@@ -1418,7 +1421,7 @@ nav{animation:navSlideIn .45s ease both;}
           <div class="y27-date">Thu Oct 21, 2027 · 5:30 to 9:00 PM</div>
           <div class="y27-title">AI in Revenue, Marketing & Autonomous Operations</div>
           <div class="y27-desc">The AI-native go-to-market engine: pipeline, creative velocity and operating leverage.</div>
-          <div class="y27-meta"><span>$49 to $149 · Approval Required</span><span>150 seats</span><span>Speakers TBA</span></div>
+          <div class="y27-meta"><span>$49 to $149 · Approval Required</span><span>Speakers TBA</span></div>
           <a class="y27-btn" href="https://app.getnetworked.com/event/tech-series-2027-ai-in-revenue-ops-oct-21?r=aaahoi" target="_blank" rel="noopener">Request Invite / Register →</a>
         </div>
       </article>
@@ -1428,7 +1431,7 @@ nav{animation:navSlideIn .45s ease both;}
           <div class="y27-date">Thu Dec 9, 2027 · 8:15 AM to 4:30 PM</div>
           <div class="y27-title">Atlanta AI Day 2027: The Annual AI Executive Summit</div>
           <div class="y27-desc">The year-end flagship: cross-industry AI strategy, production systems and the 2028 outlook.</div>
-          <div class="y27-meta"><span>$149 to $499 · Approval Required</span><span>200 seats</span><span>Speakers TBA</span></div>
+          <div class="y27-meta"><span>$149 to $499 · Approval Required</span><span>Speakers TBA</span></div>
           <a class="y27-btn" href="https://app.getnetworked.com/event/atlanta-ai-day-2027-dec-9?r=aaahoi" target="_blank" rel="noopener">Request Invite / Register →</a>
         </div>
       </article>

@@ -13,6 +13,8 @@ rewrites — clean URLs need a real directory with an index.html.
   The Oct 22 page carries a 17-image "Event Preview" gallery (the social carousel),
   embedded at 800px wide / JPEG q70 to keep the file from ballooning. Resize any new
   gallery art the same way before embedding — full-resolution art will add megabytes.
+  **The file is now ~725KB, not 9.4MB**: most imagery was moved out to real files
+  under `media/` and `assets/`. Prefer a real file over a new base64 blob.
 - `worker.js` — Cloudflare Worker for email subscriptions via Resend
 - `CNAME` — custom domain for Cloudflare Pages
 - `og-default.jpg` — 1200x630 site-wide social card (home/all SPA routes)
@@ -23,6 +25,11 @@ rewrites — clean URLs need a real directory with an index.html.
 - `atlanta-ai-day/index.html` — static entry point with the event's title, OG/Twitter
   tags and Event schema, handing off to the SPA via /?p=atlanta-ai-day
 - `executive-summit/index.html` — kept so old links survive; forwards to /atlanta-ai-day/
+- `2027/index.html` — static entry point for the 2027 season, handing off via /?p=2027
+- `assets/2027/` — six 960x540 season covers · `assets/aiday/speakers/` — 25 headshots
+  (400x400) · `assets/partners/` — 8 community-partner logos (PNG)
+- `media/` — photo galleries, event video, sponsor logos (`media/logos/`) and
+  `media/atlanta-ai-day-sponsorship.pdf` (the downloadable sponsor deck)
 
 ## Deployment
 ```bash
@@ -80,20 +87,27 @@ Instagram: https://www.instagram.com/techseries.ai/ (footer, team links, og:see_
 - Navigate with: `go('id')` in JS — `go()` prepends `pg-` to find the element
 - Nav map in the script block maps page IDs to nav link IDs
 - CRITICAL: every `go('x')` call must have a matching `id="pg-x"` page div
+- The desktop nav carries **14 items**. They only fit above ~1220px, so the
+  hamburger now covers **≤1219px**, not ≤900px: `@media(min-width:901px) and
+  (max-width:1219px)` hides `.nhide` and shows `.ham`. Before that rule the row
+  overflowed and clipped "Register →" on iPad landscape and small laptops.
+  **Adding a 15th nav item will break the ~1220px fit — re-measure if you do.**
+- The mobile menu (`.mob-nav`) carries 15 items and is the full nav; keep it in
+  step with `.nlinks` whenever you add a page.
 
-## All 23 Pages
-pg-home, pg-series, pg-ev-april, pg-ev-june, pg-ev-august,
+## All 25 Pages
+pg-home, pg-2027, pg-series, pg-ev-april, pg-ev-june, pg-ev-august,
 pg-ev-october, pg-ev-summit, pg-ev-am, pg-past, pg-past-1,
 pg-past-2, pg-past-3, pg-past-4, pg-past-5, pg-past-aug,
 pg-speakers, pg-team, pg-sponsors, pg-community, pg-faq,
-pg-about, pg-register, pg-past-oct
+pg-about, pg-register, pg-past-oct, pg-photos
 
 ## Brand
 - Fonts: Bebas Neue (display), DM Sans (body), DM Mono (mono)
 - Colors: `--blue:#1a3aff` · `--green:#00c472` · `--orange:#ff5a1f` · `--red:#e8192c` · `--gold:#c9a227` · bg `#0a0a0f`
 - Nav: TECHSERIES.AI wordmark + "Powered by Getnetworked" (text only, no logo)
 - Custom cursor: blue dot + lagging ring, ripple on click
-- Mobile hamburger at ≤900px
+- Mobile hamburger at ≤1219px (was ≤900px; 14 nav items no longer fit)
 
 ## Canonical Stats — NEVER CHANGE WITHOUT EXPLICIT INSTRUCTION
 (In-person and speaker counts were raised on organizer instruction, Oct 2026. The
@@ -118,7 +132,7 @@ across 3 events, 20+ speakers — and must not be swept up in a global find/repl
 | The Economics of AI | Jun 18 | 5:30–7:30 PM | `--green` | Completed |
 | Building AI-Ready Teams | Aug 20 | 5:00–7:30 PM | `--orange` | Completed |
 | AI in Real Estate: From Leads to Deals | Oct 22 | 5:00–8:30 PM | `--red` | Completed |
-| Atlanta AI Day: The State of AI — Now & Next | Dec 10 | 9:00 AM–6:00 PM | `--gold` | **CURRENT MAIN EVENT** (free RSVP) |
+| Atlanta AI Day: From AI Pilots to the Agentic Enterprise | Dec 10 | 8:15 AM–4:30 PM | `--gold` | **CURRENT MAIN EVENT** (tickets live) |
 | TechSeries AM | Monthly | 7:30–9:00 AM | `#a78bfa` | Recurring |
 
 ## Getnetworked URLs
@@ -135,6 +149,13 @@ across 3 events, 20+ speakers — and must not be swept up in a global find/repl
   **dead** ("No Events Found"), so any flyer QR code printed against it no longer
   resolves. Every CTA carries `?r=aaahoi`, the host's referral code, which the new
   slug accepts.)
+
+**Referral code rule.** `?r=aaahoi` goes on every *live* GetNetworked CTA — the
+Dec 10 event, all six 2027 events and the Founding Pass subscription (all verified
+to accept it). It is deliberately **not** on links to finished events (the 2025/26
+archive) or the community profile `app.getnetworked.com/techseries.ai`. A supplied
+package stripped it site-wide once as a "clean URL" tidy-up; it was restored. If a
+future drop removes it, that is a regression, not an improvement.
 
 ## Past Events
 - **pg-past-1** — Oct 30, 2025 · Responsible AI & Best Practices
@@ -231,7 +252,8 @@ ethan@techseries.ai · (480) 268-3484 · moderates all events
 ## Sponsor Pricing
 - Single event: Platinum $2K · Gold $1K · Silver $500 · Bronze $250 · Vendor Booth $500
 - 4-event series: Platinum $6,500 · Gold $3,250 · Silver $1,750 · Bronze $900
-- Executive Summit: Platinum $5K · Gold $2,500 · Vendor Booth $750
+- Atlanta AI Day (Dec 10, 2026): Presenting $10K · Platinum $5K · Gold $2.5K · Silver $1K
+- 2027 season — see the 2027 section below (evenings, AI Day 2027, annual, Flex 3-pack)
 - Annual partner: Platinum $10K · Gold $5K · Silver $2.5K · Bronze $1.25K
 
 Sponsor inquiries stay as an internal form emailing ethan@techseries.ai.
@@ -279,29 +301,73 @@ Sponsor inquiries stay as an internal form emailing ethan@techseries.ai.
 Year-end flagship: "The State of AI — Now & Next". Tagline: one city, every AI
 community, one day. Page: `pg-ev-summit` (id kept; only the branding changed),
 reachable at techseries.ai/atlanta-ai-day/ and the legacy /executive-summit/.
-- 9:00 AM–6:00 PM · **Life Time Work Sandy Springs — venue is CONFIRMED**, not TBA
+- 8:15 AM–4:30 PM · **Life Time Work Sandy Springs — venue is CONFIRMED**, not TBA
+- Positioning is now "From AI Pilots to the Agentic Enterprise" (the "State of AI"
+  line is retired). 25 speakers, 16 schedule rows, 3 panels.
 - Built in blocks with real breaks, not back-to-back sessions
-- Tickets (GetNetworked is the only checkout): Founding Community $79 · Early Bird
-  $99 · General $149 · VIP Executive $249 · Corporate Team $499 for 4
-- **`SUMMIT_TICKETS_LIVE` gates everything.** Still `false` as of Oct 23, 2026:
-  GetNetworked lists the event as Public but still Free with a "Send RSVP Request"
-  button and no purchasable tiers — public ≠ on sale, and "full go" on the event is
-  not the same as tickets being buyable. While false,
-  every tier reads "Not yet on sale" and all CTAs read "RSVP for Atlanta AI Day",
-  matching GetNetworked, which still lists the event as a free RSVP with no
-  purchasable tiers. When tiers go live, flipping the flag switches CTAs to
-  "Get Your Tickets".
-  Flip to `true` only after confirming a member of the public can actually buy.
-  `summitInit()` also rewrites `summit-price-home` and `summit-price-hero`: while
-  the flag is false they read "Free RSVP · ticket tiers coming soon" instead of
-  "Tickets starting at $79", which was promising a checkout that does not exist.
+- Tickets: GetNetworked is the only checkout. Pricing lives there, not in the repo.
+- **8 community partners are published** and hardcoded in the markup under
+  `assets/partners/*.png`. The old `SUMMIT_PARTNERS` JS array is empty and unused —
+  adding an entry there publishes nothing. Edit the HTML.
+- **5 confirmed sponsors**: KRENexGen, GetNetworked, Founders Legal, Innovien
+  Solutions, OVHcloud — rendered as `.ts-logo` tiles on both the event page and
+  the sponsors page.
+- **`SUMMIT_TICKETS_LIVE` is now `true`** (flipped once tickets were genuinely
+  buyable on GetNetworked). Keep it true unless checkout breaks.
+- **The `.summit-ticket` tier cards no longer exist.** A later rebuild replaced the
+  per-tier grid with a single "🎟 Tickets on GetNetworked" line (`summit-price-home`).
+  `summitInit()` still contains the old per-tier loop and a `summit-price-hero`
+  branch; both now match nothing and are dead code. Don't trust that function as a
+  description of what renders — read the markup.
 - Sponsorship: Presenting $10K (1) · Platinum $5K (2) · Gold $2.5K (4) · Silver $1K (6)
+
+## 2027 Season — `pg-2027`
+Announced Nov 28, 2026. Reachable at techseries.ai/2027/, `?p=2027`, and from the
+nav ("2027 Season" / "2027 Pass"). Three sections in one page:
+`#season-2027`, `#pass-2027` (`?p=2027-pass`), `#sponsors-2027` (`?p=2027-sponsors`).
+
+| # | Event | Date | Time |
+|---|-------|------|------|
+| 01 | AI in Finance, Wealth & Capital Markets | Thu Feb 18, 2027 | 5:30–9:00 PM |
+| 02 | AI in Healthcare & Medical Practice Growth | Thu Apr 15, 2027 | 5:30–9:00 PM |
+| 03 | AI in Real Estate & Commercial Development | Thu Jun 10, 2027 | 5:30–9:00 PM |
+| 04 | AI in Legal, Risk & Professional Services | Thu Aug 19, 2027 | 5:30–9:00 PM |
+| 05 | AI in Revenue, Marketing & Autonomous Operations | Thu Oct 21, 2027 | 5:30–9:00 PM |
+| 06 | Atlanta AI Day 2027 (flagship) | Thu Dec 9, 2027 | 8:15 AM–4:30 PM |
+
+- Evenings $49–$149 · AI Day 2027 $149–$499 · every event approval-gated.
+- **Founding 2027 Pass**: $399/year or $79/month, 50 founding spots, $1,244 VIP
+  value across the six events (5 × $149 + $499), saves $845. Checkout is the
+  GetNetworked subscription URL — never add a second checkout.
+- Sponsorship: evenings $5K/$3K/$1.5K/$750 · AI Day 2027 $10K/$5K/$2.5K/$1K ·
+  annual 6-event $28K/$16.5K/$8.5K/$4K · Flex 3-event pack 10% off.
+- Covers live at `assets/2027/0{1..6}-*.jpg` (960×540). The Dec 9 cover is the
+  og:image for /2027/.
+- CSS is one `<style id="y27-css">` block; all classes are `.y27-*`. JS is `go2027()`
+  plus the `?p=2027*` deep links. Cards are 3-up desktop / 2-up tablet / 1-up phone.
+
+**2027 publication rules**
+1. Every card reads "Speakers TBA". No 2027 speaker may be named until the
+   organizer approves that specific announcement.
+2. **No capacity or speaker counts in copy.** The seat counts ("150 seats",
+   "200 seats", and a season-wide "950 executive seats" chip) were removed on
+   Nov 28, 2026 — do not reintroduce them.
+3. **The cover artwork still carries counts** that the copy no longer does:
+   the five evening covers read "150 VETTED LEADERS" and the Dec 9 cover reads
+   "25+ SPEAKERS TBA · 200 VETTED LEADERS", baked into the JPEG footer at ~6px.
+   They cannot be edited cleanly in place — the footer sits on photographic
+   background and the type is too small to re-typeset without visible artefacts.
+   **Fix these by re-exporting from the design source, not by pixel editing.**
 
 ## Mobile
 Audited at 320px and 375px across all 22 reachable pages: no horizontal overflow,
 no text under 10.5px, no tap target under 36px. The rules live in one
 `@media(max-width:900px)` block near the topbar styles — it raises the small-label
 floor to ~.7rem and gives controls a thumb-sized box. Desktop sizing is untouched.
+Note the nav hamburger has its own, wider breakpoint (≤1219px) — see Navigation.
+Known deviation: `.ts-logo .tg` sponsor captions render at 8.8px on phones, under
+the 10.5px floor. Pre-existing in the Past Sponsors block; the AI Day and 2027
+blocks reuse the same component.
 **There are two `.mob-nav` rule blocks** (the later one wins). Both must offset by
 `var(--tb)` or the dropdown opens underneath the fixed nav.
 
