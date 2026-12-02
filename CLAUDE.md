@@ -33,8 +33,9 @@ rewrites — clean URLs need a real directory with an index.html.
   tags and Event schema, handing off to the SPA via /?p=atlanta-ai-day
 - `executive-summit/index.html` — kept so old links survive; forwards to /atlanta-ai-day/
 - `2027/index.html` — static entry point for the 2027 season, handing off via /?p=2027
-- `assets/2027/` — six 960x540 season covers · `assets/aiday/speakers/` — 25 headshots
-  (400x400) · `assets/partners/` — 8 community-partner logos (PNG)
+- `assets/2027/` — six 960x540 season covers · `assets/aiday/speakers/` — 26 headshots
+  (400x400; 24 are live — `aby-varma.jpg` and `stephanie-richards.jpg` are retained
+  but unused since Dec 1, 2026) · `assets/partners/` — 8 community-partner logos (PNG)
 - `media/` — photo galleries, event video, sponsor logos (`media/logos/`) and the
   two downloadable sponsor decks:
   `media/atlanta-ai-day-sponsorship.pdf` (Dec 10 AI Day, v3, 16pp — linked from
@@ -335,7 +336,7 @@ community, one day. Page: `pg-ev-summit` (id kept; only the branding changed),
 reachable at techseries.ai/atlanta-ai-day/ and the legacy /executive-summit/.
 - 8:15 AM–4:30 PM · **Life Time Work Sandy Springs — venue is CONFIRMED**, not TBA
 - Positioning is now "From AI Pilots to the Agentic Enterprise" (the "State of AI"
-  line is retired). 25 speakers, 16 schedule rows, 3 panels.
+  line is retired). 24 speakers, 16 schedule rows, 3 panels.
 - Built in blocks with real breaks, not back-to-back sessions
 - Tickets: GetNetworked is the only checkout. Pricing lives there, not in the repo.
 - **8 community partners are published** and hardcoded in the markup under
