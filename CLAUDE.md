@@ -66,8 +66,14 @@ export CLOUDFLARE_ACCOUNT_ID=93ffcc7b073cf08b0c105fd75036f2dc
 npx --no-install wrangler pages deploy <deploy-dir> --project-name=techseries-ai --branch=main --commit-dirty=true
 ```
 
-`<deploy-dir>` is a clean copy of the site root (`git archive main | tar -x -C
-<dir>` is the reliable way to build one). Live in ~40s. Auth is a wrangler OAuth
+`<deploy-dir>` is a clean copy of the site root: `git archive main | tar -x -C
+<dir>`. **`.gitattributes` marks `CLAUDE.md`, `worker.js`, `wrangler.toml` and
+`.gitignore` `export-ignore`, which is what keeps them out of that archive.**
+On Dec 2, 2026 a deploy built before that existed published CLAUDE.md and
+worker.js at the site root — CLAUDE.md carries internal planning figures this
+file says must never appear publicly. After any deploy, confirm
+`curl -o /dev/null -w '%{http_code}' https://techseries.ai/CLAUDE.md` returns
+404. Live in ~40s. Auth is a wrangler OAuth
 token for ethan@techseries.ai — re-auth with `npx wrangler login` if it lapses.
 
 Pages and the Worker are two separate deploys from this one repo:

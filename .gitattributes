@@ -1,0 +1,8 @@
+# Keep non-web files out of `git archive`, which builds the Cloudflare Pages
+# deploy set. Without this they are published at the site root — CLAUDE.md
+# carries internal planning figures and must never be served.
+CLAUDE.md       export-ignore
+worker.js       export-ignore
+wrangler.toml   export-ignore
+.gitignore      export-ignore
+.gitattributes  export-ignore
