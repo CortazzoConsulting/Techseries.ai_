@@ -342,7 +342,10 @@ community, one day. Page: `pg-ev-summit` (id kept; only the branding changed),
 reachable at techseries.ai/atlanta-ai-day/ and the legacy /executive-summit/.
 - 8:15 AM–4:30 PM · **Life Time Work Sandy Springs — venue is CONFIRMED**, not TBA
 - Positioning is now "From AI Pilots to the Agentic Enterprise" (the "State of AI"
-  line is retired). 24 speakers, 16 schedule rows, 3 panels.
+  line is retired). 24 speakers, 16 schedule rows, 3 panels. Jeff Sizemore opened
+  at 9:10 AM and is listed on the page and in the speaker directory, but by the
+  organizer's instruction (Dec 15, 2026) **no recording of him may be published**
+  — he is deliberately absent from the 11 session replays.
 - Built in blocks with real breaks, not back-to-back sessions
 - Tickets: GetNetworked is the only checkout. Pricing lives there, not in the repo.
 - **8 community partners are published** and hardcoded in the markup under
@@ -367,7 +370,7 @@ nav ("2027 Season" / "2027 Pass"). Three sections in one page:
 
 | # | Event | Date | Time |
 |---|-------|------|------|
-| 01 | AI in Finance, Wealth & Capital Markets | Thu Feb 18, 2027 | 5:30–9:00 PM |
+| 01 | AI in Finance, Wealth & Capital Markets | Thu Feb 25, 2027 | 5:30–9:00 PM |
 | 02 | AI in Healthcare & Medical Practice Growth | Thu Apr 15, 2027 | 5:30–9:00 PM |
 | 03 | AI in Real Estate & Commercial Development | Thu Jun 10, 2027 | 5:30–9:00 PM |
 | 04 | AI in Legal, Risk & Professional Services | Thu Aug 19, 2027 | 5:30–9:00 PM |
@@ -375,6 +378,9 @@ nav ("2027 Season" / "2027 Pass"). Three sections in one page:
 | 06 | Atlanta AI Day 2027 (flagship) | Thu Dec 9, 2027 | 8:15 AM–4:30 PM |
 
 - Evenings $49–$149 · AI Day 2027 $149–$499 · every event approval-gated.
+- **Event 01 moved from Thu Feb 18 to Thu Feb 25, 2027** (Dec 11, 2026): Injury
+  Bridge booked Life Time Work Sandy Springs for Feb 18. Verify the GetNetworked
+  event listing carries the new date too — the site and GetNetworked are separate.
 - **Founding 2027 Pass**: $399/year or $79/month, 50 founding spots, $1,244 VIP
   value across the six events (5 × $149 + $499), saves $845. Checkout is the
   GetNetworked subscription URL — never add a second checkout.
