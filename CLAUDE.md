@@ -161,7 +161,8 @@ across 3 events, 20+ speakers — and must not be swept up in a global find/repl
 - In-Person Attendees: 500+ (revised down from 1,000+ on organizer instruction,
   Dec 15, 2026: 221+ across the 3 founding events, plus the 2026 evenings and
   Atlanta AI Day. The old 1,000+ was an inflated figure.)
-- Cumulative Event Page Views: 10,000+ (AI Day 3,611 · June 3,997 · first three 2,499)
+- Cumulative Event Page Views: 20,000+ (verified GetNetworked total 20,731 across all
+  8 events, Dec 15, 2026. AI Day 3,688 · June 3,997 · first three 2,499.)
 - Events Completed 2025–2026: 8
 - Organic Impressions: 108K+
 - Organic Growth: 100%
@@ -373,23 +374,26 @@ reachable at techseries.ai/atlanta-ai-day/ and the legacy /executive-summit/.
 ### Atlanta AI Day results (Dec 10, 2026)
 81 registered ticket holders · 68 checked in (84% on-site rate) · 100+ total in the
 room including 24 speakers at 100% turnout, 9 partner brands and team.
-11 published session replays + a 4:20 highlight reel; 3,611 event page views.
-**112 public event photos** at `assets/aiday-photos/` (long edge 1400px, ~180–300KB),
+11 published session replays + a 4:20 highlight reel; 3,688 event page views.
+**100 public event photos** at `assets/aiday-photos/` (long edge 1400px, ~180–300KB),
 shot by Transcend Media — full 126 at https://transcendmedia.agency/getnetworked-ai-day/
-14 were pulled from public display on organizer/reviewer instruction (Dec 15, 2026) and live in
+26 were pulled from public display on organizer instruction (Dec 15, 2026) and live in
 `private-photos/`, which `.gitattributes` marks `export-ignore` so they are in the repo
-but never deployed: 001, 006, 017, 018, 022, 026, 027, 032, 042, 043, 077, 111,
-plus 100 and 104, pulled later the same day.
-**17 are featured, in a fixed order set by the reviewer** — 012, 088, 044, 041, 028, 084,
-076, 037, 122, 064, 085, 096, 059, 081, 058, 030, 123. (104 was in this list until the
-organizer pulled it; the order is otherwise untouched.) The galleries differ:
-`pg-home` shows the first 9, `pg-ev-summit` all 17, `pg-photos` the 17 then a
-“View All 112 Photos” button that drops `.aid-gal-hidden` from the other 95.
-**These counts appear in five places — three captions, two buttons — so re-derive them
-from the file list whenever a photo is pulled.**
-`openAidLightbox()` walks only tiles that are visible, so the lightbox spans 18 before
-the reveal and 112 after. Tiles crop 3:2 with `object-position:center 35%` — 96 of the
-photos are portrait and a centred crop cut off heads.
+but never deployed: 001, 006, 017, 018, 020, 022, 026, 027, 032, 038, 039, 040, 042,
+043, 046, 055, 071, 077, 087, 100, 102, 104, 110, 111, 118, 121.
+**A 17-photo lead-in** runs on both `pg-home` and `pg-ev-summit`, in this order — 002,
+012, 028, 036, 037, 044, 059, 060, 064, 070, 081, 088, 096, 097, 109, 122, 123 — each
+followed by a “See all photos” button calling `go('photos')`. `pg-photos` carries all
+100, with no reveal button. (The organizer's list for this lead-in also named 104, but
+they had pulled 104 earlier the same day, so it stays private and the lead-in is 17.
+An earlier reviewer-ordered featured set — 012, 088, 044, 041, 028, 084, 076, 037, 122,
+064, 085, 096, 059, 081, 058, 030, 123 — was superseded by this one.)
+**Counts appear in four places — three captions and the AI Day hero button — so
+re-derive them from the file list whenever a photo is pulled.**
+`openAidLightbox()` walks only tiles that are visible; `.aid-gal-hidden` and
+`revealAidPhotos()` are retained but currently unused. Tiles crop 3:2 with
+`object-position:center 35%` — most of the photos are portrait and a centred crop
+cut off heads.
 Gallery copy: heading “Inside Atlanta AI Day 2026”; no “packed room” or “full house”
 language in AI Day copy or alt text (older events keep their own historical wording).
 The replay cards carry circular speaker headshots (`.aid-rc-avs`).
