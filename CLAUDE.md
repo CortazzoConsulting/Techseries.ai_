@@ -156,7 +156,11 @@ across 3 events, 20+ speakers — and must not be swept up in a global find/repl
 - Events This Year: 5
 - Industry Speakers: 40+
 - Registrations: 800+
-- In-Person Attendees: 1,000+
+- In-Person Attendees: 500+ (revised down from 1,000+ on organizer instruction,
+  Dec 15, 2026: 221+ across the 3 founding events, plus the 2026 evenings and
+  Atlanta AI Day. The old 1,000+ was an inflated figure.)
+- Cumulative Event Page Views: 10,000+ (AI Day 3,611 · June 3,997 · first three 2,499)
+- Events Completed 2025–2026: 8
 - Organic Impressions: 108K+
 - Organic Growth: 100%
 - Exec Decision-Makers: 237
@@ -362,6 +366,18 @@ reachable at techseries.ai/atlanta-ai-day/ and the legacy /executive-summit/.
   branch; both now match nothing and are dead code. Don't trust that function as a
   description of what renders — read the markup.
 - Sponsorship: Presenting $10K (1) · Platinum $5K (2) · Gold $2.5K (4) · Silver $1K (6)
+
+
+### Atlanta AI Day results (Dec 10, 2026)
+81 registered ticket holders · 68 checked in (84% on-site rate) · 100+ total in the
+room including 24 speakers at 100% turnout, 9 partner brands and team.
+11 published session replays + a 4:20 highlight reel; 3,611 event page views.
+**126 event photos** live at `assets/aiday-photos/` (long edge 1400px, ~180–300KB),
+shot by Transcend Media — full set at https://transcendmedia.agency/getnetworked-ai-day/
+The same 126 render in three galleries: `pg-home`, `pg-ev-summit` and `pg-photos`.
+The replay cards carry circular speaker headshots (`.aid-rc-avs`).
+The `pg-community` stat grid reads: 8 events · 800+ 2026 registrations · 84% check-in
+· 24 speakers · 3,611 page views · Feb 25 next event.
 
 ## 2027 Season — `pg-2027`
 Announced Nov 28, 2026. Reachable at techseries.ai/2027/, `?p=2027`, and from the
