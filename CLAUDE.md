@@ -155,7 +155,9 @@ across 3 events, 20+ speakers — and must not be swept up in a global find/repl
 - Community Members: 500+
 - Events This Year: 5
 - Industry Speakers: 40+
-- Registrations: 800+
+- Registrations: 1,000+ (2026. Raised from 800+ on organizer instruction,
+  Dec 15, 2026, resolving a conflict in that day's brief: its series-total line
+  said 800+ while its stat-card list said 1000+. The organizer chose 1000+.)
 - In-Person Attendees: 500+ (revised down from 1,000+ on organizer instruction,
   Dec 15, 2026: 221+ across the 3 founding events, plus the 2026 evenings and
   Atlanta AI Day. The old 1,000+ was an inflated figure.)
