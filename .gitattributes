@@ -6,3 +6,4 @@ worker.js       export-ignore
 wrangler.toml   export-ignore
 .gitignore      export-ignore
 .gitattributes  export-ignore
+private-photos/  export-ignore
