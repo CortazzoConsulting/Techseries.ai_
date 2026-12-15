@@ -374,17 +374,21 @@ reachable at techseries.ai/atlanta-ai-day/ and the legacy /executive-summit/.
 81 registered ticket holders · 68 checked in (84% on-site rate) · 100+ total in the
 room including 24 speakers at 100% turnout, 9 partner brands and team.
 11 published session replays + a 4:20 highlight reel; 3,611 event page views.
-**114 public event photos** at `assets/aiday-photos/` (long edge 1400px, ~180–300KB),
+**112 public event photos** at `assets/aiday-photos/` (long edge 1400px, ~180–300KB),
 shot by Transcend Media — full 126 at https://transcendmedia.agency/getnetworked-ai-day/
-12 were pulled from public display on reviewer instruction (Dec 15, 2026) and live in
+14 were pulled from public display on organizer/reviewer instruction (Dec 15, 2026) and live in
 `private-photos/`, which `.gitattributes` marks `export-ignore` so they are in the repo
-but never deployed: 001, 006, 017, 018, 022, 026, 027, 032, 042, 043, 077, 111.
-**18 are featured, in a fixed order set by the reviewer** — 012, 088, 044, 041, 028, 084,
-076, 037, 122, 064, 085, 096, 059, 081, 058, 104, 030, 123. The galleries differ:
-`pg-home` shows the first 9, `pg-ev-summit` all 18, `pg-photos` the 18 then a
-“View All 114 Photos” button that drops `.aid-gal-hidden` from the other 96.
+but never deployed: 001, 006, 017, 018, 022, 026, 027, 032, 042, 043, 077, 111,
+plus 100 and 104, pulled later the same day.
+**17 are featured, in a fixed order set by the reviewer** — 012, 088, 044, 041, 028, 084,
+076, 037, 122, 064, 085, 096, 059, 081, 058, 030, 123. (104 was in this list until the
+organizer pulled it; the order is otherwise untouched.) The galleries differ:
+`pg-home` shows the first 9, `pg-ev-summit` all 17, `pg-photos` the 17 then a
+“View All 112 Photos” button that drops `.aid-gal-hidden` from the other 95.
+**These counts appear in five places — three captions, two buttons — so re-derive them
+from the file list whenever a photo is pulled.**
 `openAidLightbox()` walks only tiles that are visible, so the lightbox spans 18 before
-the reveal and 114 after. Tiles crop 3:2 with `object-position:center 35%` — 96 of the
+the reveal and 112 after. Tiles crop 3:2 with `object-position:center 35%` — 96 of the
 photos are portrait and a centred crop cut off heads.
 Gallery copy: heading “Inside Atlanta AI Day 2026”; no “packed room” or “full house”
 language in AI Day copy or alt text (older events keep their own historical wording).
